@@ -1,0 +1,207 @@
+{
+  "name": "ai-prompt-studio",
+  "displayName": "AI Prompt Studio",
+  "description": "AI 应用平台 IDE 插件 - 面向产品经理和提示词作者的智能助手试验工具",
+  "version": "1.0.0",
+  "publisher": "ai-prompt-studio",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Chat",
+    "Snippets",
+    "Testing"
+  ],
+  "keywords": [
+    "ai",
+    "prompt",
+    "chat",
+    "llm",
+    "gpt",
+    "claude",
+    "productivity"
+  ],
+  "activationEvents": [
+    "onView:ai-prompt-studio.chatView",
+    "onView:ai-prompt-studio.promptView",
+    "onView:ai-prompt-studio.samplesView",
+    "onView:ai-prompt-studio.compareView",
+    "onView:ai-prompt-studio.variablesView",
+    "onView:ai-prompt-studio.reviewView",
+    "onView:ai-prompt-studio.favoritesView",
+    "onCommand:ai-prompt-studio.askSelectedText"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ai-prompt-studio",
+          "title": "AI Prompt Studio",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "ai-prompt-studio": [
+        {
+          "id": "ai-prompt-studio.chatView",
+          "name": "侧边聊天",
+          "type": "webview"
+        },
+        {
+          "id": "ai-prompt-studio.promptView",
+          "name": "提示词文件",
+          "type": "webview"
+        },
+        {
+          "id": "ai-prompt-studio.samplesView",
+          "name": "样例集",
+          "type": "webview"
+        },
+        {
+          "id": "ai-prompt-studio.compareView",
+          "name": "对比运行",
+          "type": "webview"
+        },
+        {
+          "id": "ai-prompt-studio.variablesView",
+          "name": "变量面板",
+          "type": "webview"
+        },
+        {
+          "id": "ai-prompt-studio.reviewView",
+          "name": "评审报告",
+          "type": "webview"
+        },
+        {
+          "id": "ai-prompt-studio.favoritesView",
+          "name": "收藏库",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "ai-prompt-studio.askSelectedText",
+        "title": "AI: 对选中文本提问",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "ai-prompt-studio.savePromptVersion",
+        "title": "AI: 保存提示词版本",
+        "icon": "$(save)"
+      },
+      {
+        "command": "ai-prompt-studio.insertVariable",
+        "title": "AI: 插入变量",
+        "icon": "$(symbol-variable)"
+      },
+      {
+        "command": "ai-prompt-studio.rollbackPrompt",
+        "title": "AI: 回滚到历史版本",
+        "icon": "$(history)"
+      },
+      {
+        "command": "ai-prompt-studio.exportTestRecord",
+        "title": "AI: 导出测试记录",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "ai-prompt-studio.shareTemplate",
+        "title": "AI: 分享模板",
+        "icon": "$(share)"
+      },
+      {
+        "command": "ai-prompt-studio.openSettings",
+        "title": "AI: 打开设置",
+        "icon": "$(settings)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "ai-prompt-studio.askSelectedText",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        },
+        {
+          "command": "ai-prompt-studio.insertVariable",
+          "when": "editorTextFocus",
+          "group": "1_modification"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "ai-prompt-studio.askSelectedText",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a",
+        "when": "editorHasSelection"
+      },
+      {
+        "command": "ai-prompt-studio.savePromptVersion",
+        "key": "ctrl+shift+s",
+        "mac": "cmd+shift+s",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "AI Prompt Studio",
+      "properties": {
+        "aiPromptStudio.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "AI 服务商 API Key"
+        },
+        "aiPromptStudio.apiEndpoint": {
+          "type": "string",
+          "default": "https://api.openai.com/v1/chat/completions",
+          "description": "API 端点地址"
+        },
+        "aiPromptStudio.model": {
+          "type": "string",
+          "default": "gpt-4",
+          "description": "使用的 AI 模型"
+        },
+        "aiPromptStudio.forbiddenWords": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "禁用词列表，AI 回答中出现这些词时会被标记"
+        },
+        "aiPromptStudio.temperature": {
+          "type": "number",
+          "default": 0.7,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "生成温度"
+        },
+        "aiPromptStudio.maxTokens": {
+          "type": "number",
+          "default": 2000,
+          "description": "最大生成长度"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.0.0",
+    "eslint": "^8.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0"
+  }
+}
